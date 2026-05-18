@@ -103,3 +103,9 @@ V25 - Orçamentos apenas na aba correta
 V26 - Remove VENDAS residual
 - Corrigido texto 'VENDAS' sobrando na tela.
 - Mantido apenas o cabeçalho correto da aba Orçamentos.
+
+
+V27 - Ajuste header/abas
+- Corrigido espaço excessivo entre o header e a página Financeiro.
+- Padronizado o respiro superior das abas internas.
+- Mantido o layout atual sem alteração de funcionalidade.

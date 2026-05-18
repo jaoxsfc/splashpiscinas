@@ -1,0 +1,89 @@
+
+/* =========================================================
+   V27 - Ajuste de espaço entre header e páginas internas
+   Corrige o respiro excessivo ao trocar de Dashboard para Financeiro
+   e demais abas.
+   ========================================================= */
+
+/* Reduz espaçamento geral abaixo do header */
+.hero-header{
+  margin-bottom:28px !important;
+}
+
+/* Garante que as páginas/abas não tenham padding-top exagerado */
+section.active,
+.view.active,
+.page.active,
+.tab-content.active{
+  padding-top:0 !important;
+  margin-top:0 !important;
+}
+
+/* Títulos das abas começam com respiro consistente */
+section.active > .section-title,
+.view.active > .section-title,
+.page.active > .section-title,
+.tab-content.active > .section-title{
+  margin-top:0 !important;
+  padding-top:0 !important;
+}
+
+/* Financeiro específico */
+#financeiro,
+#finance,
+section[data-page="financeiro"],
+section[data-section="financeiro"],
+.view[data-page="financeiro"],
+.page[data-page="financeiro"]{
+  padding-top:0 !important;
+  margin-top:0 !important;
+}
+
+/* Se o financeiro usa classe própria */
+.finance-page,
+.finance-section,
+.finance-command,
+.finance-screen{
+  margin-top:0 !important;
+}
+
+/* Mantém apenas um respiro elegante entre header e conteúdo */
+main,
+.app-main,
+.content,
+.main-content{
+  padding-top:0 !important;
+}
+
+/* Evita que cards de filtro criem distância visual desnecessária */
+.finance-toolbar,
+.finance-filters,
+.finance-command-grid,
+.finance-panel:first-child{
+  margin-top:0 !important;
+}
+
+/* Ajuste do bloco de título do financeiro */
+.finance-page .section-title,
+.finance-section .section-title,
+#financeiro .section-title,
+#finance .section-title{
+  margin-top:0 !important;
+  margin-bottom:16px !important;
+}
+
+/* Orçamentos mantém o ajuste próprio, mas sem excesso */
+.budgets-page-pro{
+  padding-top:18px !important;
+}
+
+/* Mobile */
+@media(max-width:760px){
+  .hero-header{
+    margin-bottom:20px !important;
+  }
+
+  .budgets-page-pro{
+    padding-top:12px !important;
+  }
+}
