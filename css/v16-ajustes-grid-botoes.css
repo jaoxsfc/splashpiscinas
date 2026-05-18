@@ -1,0 +1,171 @@
+
+/* =========================================================
+   V16 - Ajustes finos solicitados
+   1) Cards de atalhos em uma linha no desktop
+   2) Botões do simulador com espaçamento e altura uniformes
+   ========================================================= */
+
+.quick-grid{
+  display:grid !important;
+  grid-template-columns:repeat(6, minmax(0, 1fr)) !important;
+  gap:16px !important;
+  align-items:stretch !important;
+}
+
+.quick-card{
+  width:100% !important;
+  min-width:0 !important;
+  min-height:148px !important;
+  padding:20px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:flex-start !important;
+  align-items:flex-start !important;
+}
+
+.quick-card strong{
+  font-size:15px !important;
+  line-height:1.15 !important;
+  margin-top:16px !important;
+}
+
+.quick-card small{
+  font-size:12px !important;
+  line-height:1.35 !important;
+}
+
+.quick-card svg{
+  width:28px !important;
+  height:28px !important;
+  margin-bottom:6px !important;
+}
+
+.simulator-actions,
+.form-actions,
+.actions-row{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:12px !important;
+  flex-wrap:wrap !important;
+  margin-top:0 !important;
+}
+
+.simulator-actions .btn,
+.simulator-actions button,
+.form-actions .btn,
+.form-actions button,
+.actions-row .btn,
+.actions-row button{
+  height:48px !important;
+  min-height:48px !important;
+  padding:0 20px !important;
+  border-radius:15px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  line-height:1 !important;
+  margin:0 !important;
+  white-space:nowrap !important;
+}
+
+.simulator-actions .btn-primary,
+.simulator-actions .primary,
+.simulator-actions button:first-child{
+  min-width:190px !important;
+}
+
+.simulator-actions .btn-secondary,
+.simulator-actions .secondary,
+.simulator-actions button:last-child{
+  min-width:96px !important;
+}
+
+.simulator-layout{
+  display:grid !important;
+  grid-template-columns:minmax(0, 2fr) minmax(300px, .95fr) !important;
+  gap:18px !important;
+  align-items:stretch !important;
+}
+
+.simulator-layout .panel,
+.simulator-summary,
+.summary-panel{
+  height:100% !important;
+}
+
+.simulator-layout .field-grid{
+  display:grid !important;
+  grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+  gap:16px !important;
+}
+
+.simulator-layout label{
+  min-width:0 !important;
+}
+
+.simulator-layout input,
+.simulator-layout select{
+  width:100% !important;
+  height:48px !important;
+  min-height:48px !important;
+}
+
+.pro-results,
+.simulator-results-wrap,
+#simulationResults,
+#installmentPlan{
+  margin-top:18px !important;
+}
+
+.header-actions .btn,
+.hero-header .btn{
+  height:48px !important;
+  min-height:48px !important;
+  padding:0 22px !important;
+  min-width:168px !important;
+}
+
+@media(max-width:1180px){
+  .quick-grid{
+    grid-template-columns:repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media(max-width:900px){
+  .simulator-layout{
+    grid-template-columns:1fr !important;
+  }
+
+  .simulator-layout .field-grid{
+    grid-template-columns:1fr !important;
+  }
+}
+
+@media(max-width:760px){
+  .quick-grid{
+    grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .simulator-actions .btn,
+  .simulator-actions button,
+  .form-actions .btn,
+  .form-actions button{
+    width:auto !important;
+    flex:1 1 140px !important;
+  }
+}
+
+@media(max-width:460px){
+  .quick-grid{
+    grid-template-columns:1fr !important;
+  }
+
+  .simulator-actions .btn,
+  .simulator-actions button,
+  .form-actions .btn,
+  .form-actions button{
+    width:100% !important;
+    flex:1 1 100% !important;
+  }
+}

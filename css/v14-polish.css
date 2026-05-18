@@ -1,0 +1,610 @@
+
+/* =========================================================
+   V14 - Revisão visual geral
+   Objetivo: padronizar espaçamentos, alinhamentos, cards,
+   formulários, grids, responsividade e impressão.
+   ========================================================= */
+
+:root{
+  --space-1: 6px;
+  --space-2: 10px;
+  --space-3: 14px;
+  --space-4: 18px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --shadow-soft: 0 18px 50px rgba(15, 23, 42, .075);
+  --shadow-card: 0 10px 28px rgba(15, 23, 42, .055);
+}
+
+/* Base e container */
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  min-height:100vh;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+.app-shell{
+  max-width:1180px;
+}
+
+/* Header mais uniforme */
+.hero-header{
+  min-height:118px;
+  padding:22px 28px;
+  border-radius:30px;
+  box-shadow:var(--shadow-soft);
+}
+
+.brand-block{
+  display:flex;
+  align-items:center;
+  min-width:0;
+}
+
+.brand-logo{
+  height:92px;
+  max-width:290px;
+}
+
+.logo-fallback{
+  font-size:38px;
+}
+
+.header-actions{
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+
+.header-actions .btn{
+  min-height:48px;
+}
+
+/* Títulos e seções */
+main{
+  padding-bottom:20px;
+}
+
+.section-title{
+  margin:28px 0 16px;
+  min-height:48px;
+}
+
+.section-title h1{
+  font-size:clamp(26px,3vw,34px);
+  line-height:1.05;
+}
+
+.section-title small,
+.modal-head small{
+  display:block;
+  margin-bottom:4px;
+}
+
+/* Grids padronizados */
+.metrics-grid{
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:16px;
+  align-items:stretch;
+}
+
+.quick-grid{
+  grid-template-columns:repeat(auto-fit,minmax(165px,1fr));
+  gap:16px;
+  align-items:stretch;
+}
+
+.content-grid{
+  gap:18px;
+}
+
+.content-grid.two{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+.finance-command-grid,
+.works-dashboard-grid,
+.reports-layout{
+  gap:18px;
+}
+
+/* Cards com altura e alinhamento consistentes */
+.metric,
+.panel,
+.quick-card,
+.row-card,
+.work-card,
+.sim-card,
+.work-subpanel,
+.table-card{
+  box-shadow:var(--shadow-card);
+}
+
+.metric{
+  min-height:112px;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.metric strong{
+  line-height:1.05;
+  word-break:break-word;
+}
+
+.quick-card{
+  min-height:136px;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.quick-card strong{
+  margin:10px 0 2px;
+  line-height:1.15;
+}
+
+.quick-card small{
+  line-height:1.35;
+}
+
+.panel{
+  padding:22px;
+  border-radius:26px;
+}
+
+.panel h2{
+  line-height:1.2;
+}
+
+.panel-head{
+  min-height:42px;
+  margin-bottom:16px;
+  align-items:flex-start;
+}
+
+.panel-head h2{
+  margin:0;
+}
+
+.panel-head input,
+.panel-head select{
+  max-width:260px;
+}
+
+/* Formulários mais organizados */
+.form{
+  gap:14px;
+}
+
+input,
+select,
+textarea{
+  min-height:48px;
+  border-radius:15px;
+}
+
+textarea{
+  min-height:104px;
+}
+
+label{
+  min-width:0;
+}
+
+.field-grid,
+.finance-fields,
+.work-info-grid{
+  gap:14px;
+}
+
+.field-grid label,
+.finance-fields label,
+.work-info-grid label{
+  min-width:0;
+}
+
+/* Listas e linhas */
+.list{
+  gap:12px;
+}
+
+.row-card{
+  border-radius:20px;
+  padding:16px;
+  min-height:74px;
+  align-items:center;
+}
+
+.row-card > div:first-child{
+  min-width:0;
+}
+
+.row-card p,
+.row-card small{
+  overflow-wrap:anywhere;
+}
+
+.row-actions{
+  align-items:center;
+  justify-content:flex-end;
+}
+
+.tag{
+  align-items:center;
+  min-height:28px;
+}
+
+/* Botões */
+.btn{
+  min-height:46px;
+  border-radius:16px;
+  line-height:1.1;
+}
+
+.btn svg,
+.quick-card svg,
+.bottom-nav svg{
+  flex:0 0 auto;
+}
+
+/* Simulador */
+.simulator-layout{
+  gap:18px;
+}
+
+.simulator-summary{
+  min-height:100%;
+}
+
+.simulator-results-wrap{
+  margin-top:18px;
+}
+
+.pro-results{
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+}
+
+.sim-card.pro{
+  min-height:250px;
+}
+
+.sim-card.pro > strong{
+  line-height:1.05;
+}
+
+.sim-details div,
+.summary-lines div{
+  align-items:flex-start;
+}
+
+/* Financeiro */
+.finance-toolbar{
+  grid-template-columns:minmax(220px,1fr) minmax(180px,220px) minmax(180px,220px);
+  gap:14px;
+}
+
+.finance-metrics{
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+}
+
+.finance-command-grid{
+  grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);
+}
+
+.finance-panel.wide{
+  grid-column:1 / -1;
+}
+
+.bar-row{
+  align-items:center;
+}
+
+/* Obras */
+.works-toolbar{
+  grid-template-columns:minmax(230px,1fr) minmax(180px,230px) minmax(180px,260px);
+  gap:14px;
+}
+
+.works-metrics{
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+}
+
+.professional-work-card{
+  border-radius:26px;
+}
+
+.work-topline{
+  align-items:flex-start;
+}
+
+.work-info-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+
+.work-finance-strip{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+
+.work-sections{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+
+.compact-steps{
+  grid-template-columns:repeat(auto-fit,minmax(42px,1fr));
+}
+
+.inline-add input,
+.inline-add .btn{
+  min-height:42px;
+}
+
+/* Relatórios */
+.reports-metrics{
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+}
+
+.reports-layout{
+  align-items:stretch;
+}
+
+.reports-layout .panel{
+  min-height:220px;
+}
+
+.report-box div{
+  align-items:center;
+}
+
+.report-box span,
+.report-box strong{
+  min-width:0;
+}
+
+/* Modal de orçamento */
+.modal{
+  padding:18px;
+}
+
+.modal-card{
+  border-radius:30px;
+  padding:24px;
+}
+
+.wizard-steps{
+  gap:10px;
+}
+
+.wizard-steps span{
+  min-height:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.wizard-actions{
+  justify-content:space-between;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+
+/* Área de impressão/orçamento premium */
+.print-budget,
+.budget-print,
+.print-area{
+  background:#fff;
+}
+
+.technical-plan-review img,
+.plan-preview-card img,
+.plan-thumb{
+  object-fit:contain;
+}
+
+/* Navegação inferior */
+.bottom-nav{
+  padding:8px;
+  border-radius:26px;
+}
+
+.bottom-nav button{
+  min-height:58px;
+}
+
+/* Estados vazios */
+.empty-state{
+  text-align:center;
+  color:var(--muted);
+}
+
+/* Responsividade refinada */
+@media(max-width:1000px){
+  .content-grid.two,
+  .finance-command-grid,
+  .works-dashboard-grid,
+  .reports-layout{
+    grid-template-columns:1fr;
+  }
+
+  .finance-panel.wide{
+    grid-column:auto;
+  }
+
+  .work-info-grid,
+  .work-finance-strip,
+  .work-sections{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .wide-field,
+  .work-subpanel:last-child{
+    grid-column:1 / -1;
+  }
+}
+
+@media(max-width:760px){
+  body{
+    padding-bottom:102px;
+  }
+
+  .app-shell{
+    width:calc(100% - 20px);
+    margin-top:10px;
+  }
+
+  .hero-header{
+    padding:18px;
+    border-radius:24px;
+    gap:16px;
+  }
+
+  .brand-logo{
+    height:72px;
+    max-width:220px;
+  }
+
+  .header-actions{
+    width:100%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+
+  .header-actions .btn{
+    width:100%;
+    padding:12px 10px;
+    font-size:13px;
+  }
+
+  .section-title{
+    margin:22px 0 14px;
+    gap:12px;
+  }
+
+  .section-title .btn{
+    width:100%;
+  }
+
+  .panel{
+    padding:18px;
+    border-radius:22px;
+  }
+
+  .panel-head{
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .panel-head input,
+  .panel-head select{
+    max-width:none;
+  }
+
+  .metric,
+  .quick-card{
+    min-height:auto;
+  }
+
+  .field-grid,
+  .finance-fields,
+  .work-info-grid,
+  .work-finance-strip,
+  .work-sections,
+  .finance-toolbar,
+  .works-toolbar{
+    grid-template-columns:1fr;
+  }
+
+  .wide-field,
+  .work-subpanel:last-child{
+    grid-column:auto;
+  }
+
+  .row-card{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .row-actions{
+    width:100%;
+    justify-content:flex-start;
+  }
+
+  .row-actions .btn,
+  .work-actions .btn,
+  .simulator-actions .btn,
+  .wizard-actions .btn{
+    width:100%;
+  }
+
+  .bottom-nav{
+    width:calc(100% - 18px);
+    bottom:10px;
+    border-radius:22px;
+  }
+
+  .bottom-nav button{
+    padding:8px 4px;
+    font-size:12px;
+  }
+
+  .modal{
+    padding:10px;
+    align-items:flex-end;
+  }
+
+  .modal-card{
+    max-height:92vh;
+    border-radius:26px 26px 0 0;
+    padding:18px;
+  }
+}
+
+@media(max-width:420px){
+  .header-actions{
+    grid-template-columns:1fr;
+  }
+
+  .bottom-nav small{
+    display:none;
+  }
+
+  .bottom-nav button{
+    min-height:48px;
+  }
+
+  .brand-logo{
+    height:64px;
+  }
+}
+
+/* Impressão mais limpa */
+@media print{
+  @page{
+    size:A4;
+    margin:12mm;
+  }
+
+  body{
+    background:#fff!important;
+    padding:0!important;
+  }
+
+  .hero-header,
+  .panel,
+  .metric,
+  .quick-card,
+  .row-card{
+    box-shadow:none!important;
+  }
+}

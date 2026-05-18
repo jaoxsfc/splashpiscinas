@@ -1,0 +1,202 @@
+
+/* =========================================================
+   V21 - Organização visual da aba Orçamentos
+   - Botão Novo orçamento alinhado com o título
+   - KPIs em linha uniforme
+   - Toolbar de busca/filtros com largura correta
+   - Lista alinhada no mesmo eixo
+   ========================================================= */
+
+/* Área da página de orçamentos */
+.budgets-pro-wrap{
+  width:100% !important;
+  max-width:100% !important;
+  margin-top:18px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  gap:18px !important;
+}
+
+/* Corrige o botão Novo orçamento solto */
+section:has(#budgetCommandOrcamentos) .section-title,
+section:has(#budgetCommandOrcamentos) > .section-title,
+.page:has(#budgetCommandOrcamentos) .section-title,
+.view:has(#budgetCommandOrcamentos) .section-title{
+  display:flex !important;
+  align-items:flex-end !important;
+  justify-content:space-between !important;
+  gap:18px !important;
+  margin-bottom:18px !important;
+}
+
+/* Caso o botão esteja fora do section-title, força alinhamento visual */
+section:has(#budgetCommandOrcamentos) > .btn,
+section:has(#budgetCommandOrcamentos) > button,
+.page:has(#budgetCommandOrcamentos) > .btn,
+.page:has(#budgetCommandOrcamentos) > button,
+.view:has(#budgetCommandOrcamentos) > .btn,
+.view:has(#budgetCommandOrcamentos) > button{
+  float:right !important;
+  margin-top:-66px !important;
+  margin-bottom:18px !important;
+}
+
+/* KPIs */
+#budgetCommandOrcamentos.budget-command{
+  width:100% !important;
+  display:grid !important;
+  grid-template-columns:repeat(5, minmax(0, 1fr)) !important;
+  gap:16px !important;
+  margin:0 !important;
+}
+
+#budgetCommandOrcamentos .budget-kpi{
+  min-height:112px !important;
+  padding:18px !important;
+  border-radius:22px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:space-between !important;
+}
+
+#budgetCommandOrcamentos .budget-kpi small{
+  white-space:normal !important;
+  line-height:1.2 !important;
+}
+
+#budgetCommandOrcamentos .budget-kpi strong{
+  font-size:24px !important;
+  line-height:1 !important;
+}
+
+/* Busca e filtros */
+#budgetToolbarOrcamentos.budget-toolbar{
+  width:100% !important;
+  display:grid !important;
+  grid-template-columns:minmax(260px, 1fr) auto !important;
+  gap:14px !important;
+  align-items:center !important;
+  margin:0 !important;
+  padding:16px !important;
+  border-radius:24px !important;
+}
+
+#budgetSearchPro{
+  width:100% !important;
+  height:48px !important;
+  min-height:48px !important;
+  margin:0 !important;
+}
+
+#budgetToolbarOrcamentos .budget-filters{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  gap:10px !important;
+  flex-wrap:nowrap !important;
+}
+
+#budgetToolbarOrcamentos .budget-chip{
+  width:auto !important;
+  min-width:auto !important;
+  height:40px !important;
+  min-height:40px !important;
+  padding:0 16px !important;
+  margin:0 !important;
+  white-space:nowrap !important;
+}
+
+/* Lista de orçamentos */
+.budget-list-pro,
+#budgetsList.budget-list-pro,
+#budgetList.budget-list-pro,
+#orcamentosList.budget-list-pro{
+  width:100% !important;
+  margin-top:18px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  gap:14px !important;
+}
+
+.budget-empty-pro{
+  width:100% !important;
+  min-height:116px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:22px !important;
+  border-radius:24px !important;
+  box-sizing:border-box !important;
+}
+
+/* Card premium */
+.budget-card-pro{
+  width:100% !important;
+  box-sizing:border-box !important;
+}
+
+/* Mantém o conteúdo principal dentro do mesmo eixo visual */
+section:has(#budgetCommandOrcamentos),
+.page:has(#budgetCommandOrcamentos),
+.view:has(#budgetCommandOrcamentos){
+  max-width:1180px !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
+
+/* Remove espaços estranhos entre o título e os cards */
+section:has(#budgetCommandOrcamentos) h1,
+.page:has(#budgetCommandOrcamentos) h1,
+.view:has(#budgetCommandOrcamentos) h1{
+  margin-bottom:0 !important;
+}
+
+/* Responsividade */
+@media(max-width:1100px){
+  #budgetCommandOrcamentos.budget-command{
+    grid-template-columns:repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  #budgetToolbarOrcamentos.budget-toolbar{
+    grid-template-columns:1fr !important;
+  }
+
+  #budgetToolbarOrcamentos .budget-filters{
+    justify-content:flex-start !important;
+    flex-wrap:wrap !important;
+  }
+
+  section:has(#budgetCommandOrcamentos) > .btn,
+  section:has(#budgetCommandOrcamentos) > button,
+  .page:has(#budgetCommandOrcamentos) > .btn,
+  .page:has(#budgetCommandOrcamentos) > button,
+  .view:has(#budgetCommandOrcamentos) > .btn,
+  .view:has(#budgetCommandOrcamentos) > button{
+    float:none !important;
+    margin-top:0 !important;
+    margin-bottom:16px !important;
+  }
+}
+
+@media(max-width:720px){
+  #budgetCommandOrcamentos.budget-command{
+    grid-template-columns:1fr !important;
+  }
+
+  #budgetToolbarOrcamentos .budget-filters{
+    display:grid !important;
+    grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+    gap:10px !important;
+  }
+
+  #budgetToolbarOrcamentos .budget-chip{
+    width:100% !important;
+  }
+
+  section:has(#budgetCommandOrcamentos) .section-title,
+  .page:has(#budgetCommandOrcamentos) .section-title,
+  .view:has(#budgetCommandOrcamentos) .section-title{
+    flex-direction:column !important;
+    align-items:stretch !important;
+  }
+}

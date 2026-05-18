@@ -1,0 +1,44 @@
+
+/* =========================================================
+   V25 - Orçamentos somente na aba correta
+   Esconde qualquer cabeçalho/estrutura de Orçamentos que tenha
+   vazado para abas que não estão ativas.
+   ========================================================= */
+
+section:not(.active) .budget-clean-header,
+section:not(.active) .budgets-clean-stack,
+section:not(.active) .budgets-pro-wrap,
+section:not(.active) #budgetCommandOrcamentos,
+section:not(.active) #budgetToolbarOrcamentos,
+section:not(.active) .budget-list-pro{
+  display:none !important;
+}
+
+.view:not(.active) .budget-clean-header,
+.view:not(.active) .budgets-clean-stack,
+.view:not(.active) .budgets-pro-wrap,
+.view:not(.active) #budgetCommandOrcamentos,
+.view:not(.active) #budgetToolbarOrcamentos,
+.view:not(.active) .budget-list-pro,
+.page:not(.active) .budget-clean-header,
+.page:not(.active) .budgets-clean-stack,
+.page:not(.active) .budgets-pro-wrap,
+.page:not(.active) #budgetCommandOrcamentos,
+.page:not(.active) #budgetToolbarOrcamentos,
+.page:not(.active) .budget-list-pro{
+  display:none !important;
+}
+
+/* Mantém a aba correta organizada */
+section.active.budgets-page-pro,
+.view.active.budgets-page-pro,
+.page.active.budgets-page-pro{
+  padding-top:34px !important;
+}
+
+/* Garante que títulos escondidos só sejam escondidos dentro da aba de orçamentos */
+section:not(.budgets-page-pro) .budget-force-hidden,
+.view:not(.budgets-page-pro) .budget-force-hidden,
+.page:not(.budgets-page-pro) .budget-force-hidden{
+  display:initial !important;
+}

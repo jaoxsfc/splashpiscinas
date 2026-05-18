@@ -1,0 +1,233 @@
+
+/* =========================================================
+   V22 - Layout final da aba Orçamentos
+   Corrige a estrutura visual:
+   - Botão Novo orçamento dentro do cabeçalho da página
+   - Tudo no mesmo eixo
+   - KPIs com largura uniforme
+   - Busca/filtros em largura total
+   - Lista alinhada e com respiro correto
+   ========================================================= */
+
+.budgets-page-pro{
+  max-width:1180px !important;
+  margin:0 auto !important;
+  padding:0 !important;
+}
+
+.budgets-page-header{
+  display:flex !important;
+  align-items:flex-end !important;
+  justify-content:space-between !important;
+  gap:18px !important;
+  margin:0 0 20px 0 !important;
+}
+
+.budgets-page-header-text small{
+  display:block !important;
+  color:#0084c7 !important;
+  font-weight:900 !important;
+  letter-spacing:.18em !important;
+  text-transform:uppercase !important;
+  font-size:13px !important;
+  margin-bottom:4px !important;
+}
+
+.budgets-page-header-text h1{
+  margin:0 !important;
+  font-size:34px !important;
+  line-height:1.05 !important;
+  color:#061a3d !important;
+}
+
+.budgets-page-header .btn,
+.budgets-page-header button{
+  height:48px !important;
+  min-height:48px !important;
+  padding:0 24px !important;
+  border-radius:16px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  font-weight:900 !important;
+  white-space:nowrap !important;
+  margin:0 !important;
+  width:auto !important;
+}
+
+.budgets-pro-wrap{
+  width:100% !important;
+  margin:0 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  gap:18px !important;
+}
+
+#budgetCommandOrcamentos.budget-command{
+  display:grid !important;
+  grid-template-columns:repeat(5, minmax(0, 1fr)) !important;
+  gap:16px !important;
+  width:100% !important;
+  margin:0 !important;
+}
+
+#budgetCommandOrcamentos .budget-kpi{
+  min-height:118px !important;
+  padding:20px !important;
+  border-radius:24px !important;
+  background:#fff !important;
+  border:1px solid #dbe6f3 !important;
+  box-shadow:0 14px 34px rgba(15,23,42,.045) !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:space-between !important;
+}
+
+#budgetCommandOrcamentos .budget-kpi small{
+  color:#56657d !important;
+  font-size:12px !important;
+  line-height:1.2 !important;
+  font-weight:900 !important;
+  letter-spacing:.04em !important;
+}
+
+#budgetCommandOrcamentos .budget-kpi strong{
+  color:#061a3d !important;
+  font-size:25px !important;
+  line-height:1 !important;
+}
+
+#budgetToolbarOrcamentos.budget-toolbar{
+  width:100% !important;
+  margin:0 !important;
+  padding:16px !important;
+  border-radius:24px !important;
+  background:#fff !important;
+  border:1px solid #dbe6f3 !important;
+  box-shadow:0 14px 34px rgba(15,23,42,.045) !important;
+  display:grid !important;
+  grid-template-columns:minmax(260px, 1fr) auto !important;
+  align-items:center !important;
+  gap:14px !important;
+  box-sizing:border-box !important;
+}
+
+#budgetSearchPro{
+  width:100% !important;
+  height:48px !important;
+  min-height:48px !important;
+  margin:0 !important;
+  border-radius:16px !important;
+  box-sizing:border-box !important;
+}
+
+#budgetToolbarOrcamentos .budget-filters{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  gap:10px !important;
+  flex-wrap:nowrap !important;
+}
+
+#budgetToolbarOrcamentos .budget-chip{
+  height:42px !important;
+  min-height:42px !important;
+  width:auto !important;
+  min-width:auto !important;
+  padding:0 16px !important;
+  margin:0 !important;
+  border-radius:999px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  white-space:nowrap !important;
+  font-size:13px !important;
+}
+
+.budget-list-pro,
+#budgetsList.budget-list-pro,
+#budgetList.budget-list-pro,
+#orcamentosList.budget-list-pro{
+  width:100% !important;
+  margin:0 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  gap:14px !important;
+  box-sizing:border-box !important;
+}
+
+.budget-empty-pro{
+  width:100% !important;
+  min-height:142px !important;
+  padding:26px !important;
+  border-radius:26px !important;
+  background:#fff !important;
+  border:1px solid #dbe6f3 !important;
+  box-shadow:0 14px 34px rgba(15,23,42,.045) !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  text-align:center !important;
+  box-sizing:border-box !important;
+}
+
+/* Esconde estruturas antigas que causavam desalinhamento */
+.budgets-page-pro > .section-title,
+.budgets-page-pro > h1,
+.budgets-page-pro > h2{
+  display:none !important;
+}
+
+/* Remove botões duplicados antigos fora do cabeçalho */
+.budgets-page-pro > button:not(.budget-chip),
+.budgets-page-pro > .btn:not(.budget-chip){
+  display:none !important;
+}
+
+/* Responsivo */
+@media(max-width:1100px){
+  #budgetCommandOrcamentos.budget-command{
+    grid-template-columns:repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  #budgetToolbarOrcamentos.budget-toolbar{
+    grid-template-columns:1fr !important;
+  }
+
+  #budgetToolbarOrcamentos .budget-filters{
+    justify-content:flex-start !important;
+    flex-wrap:wrap !important;
+  }
+}
+
+@media(max-width:760px){
+  .budgets-page-header{
+    flex-direction:column !important;
+    align-items:stretch !important;
+  }
+
+  .budgets-page-header .btn,
+  .budgets-page-header button{
+    width:100% !important;
+  }
+
+  #budgetCommandOrcamentos.budget-command{
+    grid-template-columns:1fr !important;
+  }
+
+  #budgetToolbarOrcamentos .budget-filters{
+    display:grid !important;
+    grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+    gap:10px !important;
+  }
+
+  #budgetToolbarOrcamentos .budget-chip{
+    width:100% !important;
+  }
+}
+
+@media(max-width:420px){
+  #budgetToolbarOrcamentos .budget-filters{
+    grid-template-columns:1fr !important;
+  }
+}

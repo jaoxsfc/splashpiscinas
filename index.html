@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Splash Piscinas | Sistema Operacional</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/v14-polish.css" />
+  <link rel="stylesheet" href="css/v15-uniform-layout.css" />
+  <link rel="stylesheet" href="css/v16-ajustes-grid-botoes.css" />
+  <link rel="stylesheet" href="css/v17-cards-botoes-corrigidos.css" />
+  <link rel="stylesheet" href="css/v18-cards-texto-quebrado.css" />
+  <link rel="stylesheet" href="css/v19-central-orcamentos-pro.css" />
+  <link rel="stylesheet" href="css/v20-orcamentos-pro-corrigido.css" />
+  <link rel="stylesheet" href="css/v21-orcamentos-css-organizado.css" />
+  <link rel="stylesheet" href="css/v22-orcamentos-layout-final.css" />
+  <link rel="stylesheet" href="css/v23-orcamentos-limpo-final.css" />
+  <link rel="stylesheet" href="css/v24-ajuste-espaco-botao.css" />
+  <link rel="stylesheet" href="css/v25-orcamentos-apenas-na-aba.css" />
+  <link rel="stylesheet" href="css/v26-remove-vendas-sobrado.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero-header">
+      <div class="brand-block">
+        <img src="assets/logo-splash.png" alt="Splash Piscinas" class="brand-logo" onerror="this.style.display='none';document.querySelector('.logo-fallback').style.display='block'" />
+        <strong class="logo-fallback">Splash</strong>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-soft" data-action="show-page" data-page="catalogo"><span data-icon="box"></span>Produtos</button>
+        <button class="btn btn-primary" data-action="new-budget"><span data-icon="plus"></span>Novo orçamento</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="page active" id="dashboardPage">
+        <div class="section-title"><span><small>Visão geral</small><h1>Central operacional</h1></span><button class="btn btn-light" data-action="seed-demo">Carregar exemplo</button></div>
+        <div class="metrics-grid" id="metricsGrid"></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-action="show-page" data-page="clientes"><span data-icon="users"></span><strong>Clientes</strong><small>Cadastro e histórico</small></button>
+          <button class="quick-card" data-action="new-budget"><span data-icon="file"></span><strong>Orçamento premium</strong><small>Assistente em etapas</small></button>
+          <button class="quick-card" data-action="show-page" data-page="simulador"><span data-icon="calculator"></span><strong>Simulador</strong><small>Tabelas de parcelamento</small></button>
+          <button class="quick-card" data-action="show-page" data-page="financeiro"><span data-icon="wallet"></span><strong>Financeiro</strong><small>Recebíveis, caixa e atrasos</small></button>
+          <button class="quick-card" data-action="show-page" data-page="obras"><span data-icon="timeline"></span><strong>Obras</strong><small>Timeline e status</small></button>
+          <button class="quick-card" data-action="show-page" data-page="relatorios"><span data-icon="chart"></span><strong>Relatórios</strong><small>Ticket, lucro e conversão</small></button>
+        </div>
+        <div class="content-grid two">
+          <article class="panel"><div class="panel-head"><h2>Últimos orçamentos</h2></div><div id="recentBudgets" class="list"></div></article>
+          <article class="panel"><div class="panel-head"><h2>Recebimentos próximos</h2></div><div id="upcomingPayments" class="list"></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="clientesPage">
+        <div class="section-title"><span><small>Relacionamento</small><h1>Clientes</h1></span></div>
+        <div class="content-grid two">
+          <form class="panel form" id="clientForm">
+            <h2>Novo cliente</h2>
+            <input name="name" placeholder="Nome do cliente" required />
+            <input name="phone" placeholder="Telefone / WhatsApp" />
+            <input name="address" placeholder="Endereço" />
+            <textarea name="notes" placeholder="Observações operacionais"></textarea>
+            <button class="btn btn-primary" type="submit">Salvar cliente</button>
+          </form>
+          <article class="panel"><div class="panel-head"><h2>Clientes cadastrados</h2><input id="clientSearch" placeholder="Buscar..." /></div><div id="clientList" class="list"></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="catalogoPage">
+        <div class="section-title"><span><small>Comercial</small><h1>Catálogo de piscinas e produtos</h1></span></div>
+        <div class="content-grid two">
+          <form class="panel form" id="productForm">
+            <h2>Produto / modelo</h2>
+            <input name="name" placeholder="Nome" required />
+            <select name="type"><option>Piscina</option><option>Produto</option><option>Serviço</option><option>Adicional</option></select>
+            <input name="cost" type="number" step="0.01" placeholder="Custo R$" />
+            <input name="price" type="number" step="0.01" placeholder="Preço R$" required />
+            <textarea name="description" placeholder="Descrição comercial"></textarea>
+            <label class="file-field">
+              <span>Planta técnica da piscina</span>
+              <input name="technicalPlan" type="file" accept="image/*" />
+              <small>Cadastre a imagem da planta técnica para ela aparecer automaticamente no orçamento.</small>
+            </label>
+            <button class="btn btn-primary" type="submit">Adicionar</button>
+          </form>
+          <article class="panel"><div class="panel-head"><h2>Itens cadastrados</h2><input id="productSearch" placeholder="Buscar..." /></div><div id="productList" class="list"></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="simuladorPage">
+        <div class="section-title">
+          <span><small>Simulação financeira</small><h1>Simulador de valores, taxas e parcelamentos</h1></span>
+        </div>
+
+        <div class="simulator-layout">
+          <form class="panel simulator-pro" id="simulatorForm">
+            <div class="panel-head compact-head">
+              <div>
+                <h2>Dados da simulação</h2>
+                <small class="muted">Compare operadoras ou simule uma taxa manual.</small>
+              </div>
+            </div>
+
+            <div class="field-grid">
+              <label>
+                <span>Valor base</span>
+                <input id="simValue" type="number" step="0.01" placeholder="Ex.: 36300" required />
+              </label>
+              <label>
+                <span>Entrada</span>
+                <input id="simDownPayment" type="number" step="0.01" placeholder="Opcional" />
+              </label>
+              <label>
+                <span>Parcelas</span>
+                <input id="simInstallments" type="number" min="1" max="21" value="10" required />
+              </label>
+              <label>
+                <span>Tipo de simulação</span>
+                <select id="simMode">
+                  <option value="tables">Comparar tabelas cadastradas</option>
+                  <option value="manual">Taxa manual mensal</option>
+                </select>
+              </label>
+              <label>
+                <span>Tabela específica</span>
+                <select id="simTable">
+                  <option value="all">Todas as tabelas</option>
+                  <option>CredWindow</option>
+                  <option>CFM 30 dias</option>
+                  <option>CFM 60 dias</option>
+                  <option>PagSeguro</option>
+                  <option>Safra</option>
+                </select>
+              </label>
+              <label>
+                <span>Taxa manual ao mês (%)</span>
+                <input id="simManualRate" type="number" step="0.01" placeholder="Ex.: 2.49" />
+              </label>
+            </div>
+
+            <div class="simulator-actions">
+              <button class="btn btn-primary" type="button" data-action="simulate">Simular parcelamento</button>
+              <button class="btn btn-soft" type="button" data-action="clear-simulation">Limpar</button>
+            </div>
+          </form>
+
+          <aside class="panel simulator-summary" id="simulationSummary">
+            <h2>Resumo</h2>
+            <div class="empty-state">Informe o valor, entrada e parcelas para calcular.</div>
+          </aside>
+        </div>
+
+        <div class="content-grid two simulator-results-wrap">
+          <article class="panel">
+            <div class="panel-head"><h2>Comparativo profissional</h2></div>
+            <div id="simulationResults" class="simulation-grid pro-results"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><h2>Plano de parcelas</h2></div>
+            <div id="simulationSchedule" class="installment-table"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="orcamentosPage">
+        <div class="section-title"><span><small>Vendas</small><h1>Orçamentos</h1></span><button class="btn btn-primary" data-action="new-budget"><span data-icon="plus"></span>Novo orçamento</button></div>
+        <div class="panel"><div id="budgetList" class="list"></div></div>
+      </section>
+
+      <section class="page" id="financeiroPage">
+        <div class="section-title">
+          <span><small>Controle financeiro</small><h1>Centro financeiro operacional</h1></span>
+          <button class="btn btn-light" data-action="export-finance"><span data-icon="chart"></span>Resumo</button>
+        </div>
+
+        <div class="finance-toolbar panel">
+          <div>
+            <small>Período de análise</small>
+            <strong id="financePeriodLabel">Mês atual</strong>
+          </div>
+          <label>
+            <span>Mês</span>
+            <input id="financeMonth" type="month" />
+          </label>
+          <label>
+            <span>Status</span>
+            <select id="financeStatusFilter">
+              <option value="all">Todos</option>
+              <option value="open">Em aberto</option>
+              <option value="late">Atrasados</option>
+              <option value="paid">Pagos</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="metrics-grid finance-metrics" id="financeMetrics"></div>
+
+        <div class="finance-command-grid">
+          <article class="panel finance-panel wide">
+            <div class="panel-head">
+              <div><h2>Recebíveis e parcelas</h2><small class="muted">Entradas, parcelas futuras e cobranças por WhatsApp.</small></div>
+            </div>
+            <div id="financeReceivables" class="list"></div>
+          </article>
+
+          <article class="panel finance-panel danger">
+            <div class="panel-head">
+              <div><h2>Inadimplência</h2><small class="muted">Clientes atrasados e valores vencidos.</small></div>
+            </div>
+            <div id="financeLateList" class="list"></div>
+          </article>
+
+          <form class="panel form finance-panel" id="cashForm">
+            <h2>Caixa e lançamentos</h2>
+            <div class="field-grid finance-fields">
+              <label><span>Tipo</span><select name="type"><option value="entrada">Entrada</option><option value="saida">Saída</option></select></label>
+              <label><span>Categoria</span><select name="category"><option>Recebimento de cliente</option><option>Material de obra</option><option>Mão de obra</option><option>Frete / entrega</option><option>Equipamentos</option><option>Manutenção</option><option>Marketing</option><option>Administrativo</option><option>Impostos / taxas</option><option>Outros</option></select></label>
+              <label><span>Forma</span><select name="method"><option>Dinheiro</option><option>Pix</option><option>Cartão</option><option>Boleto</option><option>Transferência</option><option>Outro</option></select></label>
+              <label><span>Data</span><input name="date" type="date" /></label>
+            </div>
+            <input name="description" placeholder="Descrição do lançamento" required/>
+            <input name="amount" type="number" step="0.01" placeholder="Valor R$" required/>
+            <textarea name="notes" placeholder="Observações: obra, fornecedor, cliente, NF, etapa etc."></textarea>
+            <button class="btn btn-primary" type="submit">Lançar no caixa</button>
+          </form>
+
+          <article class="panel finance-panel">
+            <div class="panel-head"><h2>Fluxo de caixa</h2></div>
+            <div id="financeCashflow" class="finance-chart"></div>
+          </article>
+
+          <article class="panel finance-panel">
+            <div class="panel-head"><h2>Custos por categoria</h2></div>
+            <div id="financeExpensesByCategory" class="report-box"></div>
+          </article>
+
+          <article class="panel finance-panel wide">
+            <div class="panel-head"><h2>Obras aprovadas e margem</h2></div>
+            <div id="financeWorksMargin" class="list"></div>
+          </article>
+
+          <article class="panel finance-panel">
+            <div class="panel-head"><h2>Agenda financeira</h2></div>
+            <div id="financeProjection" class="report-box"></div>
+          </article>
+
+          <article class="panel finance-panel">
+            <div class="panel-head"><h2>Últimos lançamentos</h2></div>
+            <div id="cashList" class="list compact"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="obrasPage">
+        <div class="section-title">
+          <span><small>Execução</small><h1>Gestão completa de obras</h1></span>
+          <button class="btn btn-light" data-action="show-page" data-page="orcamentos"><span data-icon="file"></span>Aprovar orçamento</button>
+        </div>
+
+        <div class="metrics-grid works-metrics" id="worksMetrics"></div>
+
+        <div class="works-toolbar panel">
+          <div>
+            <small>Controle operacional</small>
+            <strong>Obras geradas a partir dos orçamentos aprovados</strong>
+          </div>
+          <label>
+            <span>Status</span>
+            <select id="workStatusFilter">
+              <option value="all">Todas</option>
+              <option value="Em planejamento">Em planejamento</option>
+              <option value="Em execução">Em execução</option>
+              <option value="Aguardando cliente">Aguardando cliente</option>
+              <option value="Aguardando material">Aguardando material</option>
+              <option value="Pausada">Pausada</option>
+              <option value="Finalizada">Finalizada</option>
+            </select>
+          </label>
+          <label>
+            <span>Buscar</span>
+            <input id="workSearch" placeholder="Cliente, obra, responsável..." />
+          </label>
+        </div>
+
+        <div class="content-grid two works-dashboard-grid">
+          <article class="panel">
+            <div class="panel-head"><h2>Agenda operacional</h2><small class="muted">Próximas entregas e obras com prazo.</small></div>
+            <div id="worksSchedule" class="list compact"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><h2>Pontos de atenção</h2><small class="muted">Atrasos, obras paradas e pendências.</small></div>
+            <div id="worksAlerts" class="list compact"></div>
+          </article>
+        </div>
+
+        <div class="panel works-board-panel">
+          <div class="panel-head"><h2>Obras em andamento</h2><small class="muted">Atualize etapa, responsável, datas, checklist, custos e histórico.</small></div>
+          <div id="worksList" class="work-grid"></div>
+        </div>
+      </section>
+
+      <section class="page" id="relatoriosPage">
+        <div class="section-title">
+          <span><small>Gestão e inteligência</small><h1>Relatórios profissionais</h1></span>
+          <button class="btn btn-light" onclick="window.print()"><span data-icon="chart"></span>Imprimir relatório</button>
+        </div>
+        <div class="metrics-grid reports-metrics" id="reportsMetrics"></div>
+        <div class="content-grid two reports-layout">
+          <article class="panel"><div class="panel-head"><h2>Indicadores comerciais</h2></div><div id="reportCommercial" class="report-box"></div></article>
+          <article class="panel"><div class="panel-head"><h2>Resumo financeiro</h2></div><div id="reportFinance" class="report-box"></div></article>
+          <article class="panel"><div class="panel-head"><h2>Obras e execução</h2></div><div id="reportWorks" class="report-box"></div></article>
+          <article class="panel"><div class="panel-head"><h2>Recebíveis e inadimplência</h2></div><div id="reportReceivables" class="report-box"></div></article>
+          <article class="panel"><div class="panel-head"><h2>Custos por categoria</h2></div><div id="reportCosts" class="finance-chart"></div></article>
+          <article class="panel"><div class="panel-head"><h2>Ranking de orçamentos aprovados</h2></div><div id="reportRanking" class="list"></div></article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="active" data-action="show-page" data-page="dashboard"><span data-icon="home"></span><small>Início</small></button>
+    <button data-action="show-page" data-page="orcamentos"><span data-icon="file"></span><small>Orçamentos</small></button>
+    <button data-action="show-page" data-page="simulador"><span data-icon="calculator"></span><small>Simular</small></button>
+    <button data-action="show-page" data-page="financeiro"><span data-icon="wallet"></span><small>Financeiro</small></button>
+    <button data-action="show-page" data-page="clientes"><span data-icon="users"></span><small>Clientes</small></button>
+  </nav>
+
+  <button class="fab" data-action="new-budget"><span data-icon="plus"></span></button>
+
+  <div class="modal" id="budgetModal" aria-hidden="true">
+    <div class="modal-card budget-wizard">
+      <div class="modal-head"><div><small>Novo orçamento</small><h2>Assistente comercial</h2></div><button class="icon-btn" data-action="close-modal">×</button></div>
+      <div class="wizard-steps"><span class="active">Cliente</span><span>Itens</span><span>Pagamento</span><span>Revisão</span></div>
+      <form id="budgetForm" class="form">
+        <div class="wizard-page active" data-step="0"><select name="clientId" id="budgetClient" required></select><input name="title" placeholder="Título do orçamento / obra" required/><textarea name="notes" placeholder="Observações do terreno, urgência, acesso, instalação..."></textarea></div>
+        <div class="wizard-page" data-step="1"><select id="budgetProductSelect"></select><button class="btn btn-soft" type="button" data-action="add-budget-item">Adicionar item</button><div id="budgetItems" class="list compact"></div><div class="totals-line"><span>Total</span><strong id="budgetTotal">R$ 0,00</strong></div></div>
+        <div class="wizard-page" data-step="2"><input name="downPayment" type="number" step="0.01" placeholder="Entrada R$"/><input name="installments" type="number" min="1" max="21" value="10" placeholder="Parcelas"/><select name="table"><option>Melhor opção automática</option><option>CredWindow</option><option>CFM 30 dias</option><option>CFM 60 dias</option><option>PagSeguro</option><option>Safra</option></select><input name="firstDueDate" type="date"/><div id="budgetPaymentPreview" class="simulation-grid"></div></div>
+        <div class="wizard-page" data-step="3"><select name="status"><option>Pendente</option><option>Aprovado</option><option>Recusado</option></select><input name="validity" type="date"/><input name="signature" placeholder="Nome de quem aprovou / assinatura simples"/><div id="budgetTechnicalPlans" class="technical-plan-review"></div><div class="totals-line"><span>Valor final</span><strong id="reviewTotal">R$ 0,00</strong></div></div>
+        <div class="wizard-actions"><button class="btn btn-light" type="button" data-action="prev-step">Voltar</button><button class="btn btn-soft" type="button" data-action="next-step">Avançar</button><button class="btn btn-primary hidden" type="button" data-action="finalize-budget">Finalizar orçamento</button></div>
+      </form>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+  <script src="js/v20-orcamentos-pro-corrigido.js"></script>
+  <script src="js/v24-ajuste-espaco-botao.js"></script>
+  <script src="js/v25-orcamentos-apenas-na-aba.js"></script>
+  <script src="js/v26-remove-vendas-sobrado.js"></script>
+</body>
+</html>

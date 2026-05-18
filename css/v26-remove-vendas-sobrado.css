@@ -1,0 +1,41 @@
+
+/* =========================================================
+   V26 - Remove texto VENDAS residual
+   Corrige o subtítulo antigo que ficou aparecendo fora do
+   cabeçalho correto da aba Orçamentos.
+   ========================================================= */
+
+/* Oculta pequenos rótulos antigos dentro da aba de orçamentos */
+.budgets-page-pro > small,
+.budgets-page-pro > .section-title small,
+.budgets-page-pro > .budget-force-hidden small,
+.budgets-page-pro .section-title.budget-force-hidden,
+.budgets-page-pro .budget-force-hidden{
+  display:none !important;
+  visibility:hidden !important;
+  opacity:0 !important;
+  height:0 !important;
+  min-height:0 !important;
+  max-height:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+}
+
+/* Garante que o VENDAS correto do cabeçalho novo continue aparecendo */
+.budget-clean-header small{
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  height:auto !important;
+  max-height:none !important;
+  margin-bottom:4px !important;
+  padding:0 !important;
+  overflow:visible !important;
+}
+
+/* Remove espaço vazio deixado pelo header antigo */
+.budgets-page-pro > .section-title.budget-force-hidden + .budget-clean-header,
+.budgets-page-pro > .budget-force-hidden + .budget-clean-header{
+  margin-top:0 !important;
+}

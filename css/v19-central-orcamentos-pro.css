@@ -1,0 +1,376 @@
+
+/* =========================================================
+   V19 - Central de Orçamentos Pro
+   Melhorias:
+   - Resumo comercial no topo
+   - Busca e filtros
+   - Cards de orçamento mais premium
+   - Valor destacado
+   - Ações rápidas organizadas
+   - Preview expandível
+   ========================================================= */
+
+.budget-command{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:16px;
+  margin:18px 0 18px;
+}
+
+.budget-kpi{
+  background:#ffffff;
+  border:1px solid rgba(15,23,42,.08);
+  border-radius:22px;
+  padding:18px;
+  box-shadow:0 14px 35px rgba(15,23,42,.055);
+  min-height:106px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.budget-kpi small{
+  color:#64748b;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+
+.budget-kpi strong{
+  font-size:24px;
+  line-height:1;
+  color:#061a3d;
+}
+
+.budget-toolbar{
+  background:#ffffff;
+  border:1px solid rgba(15,23,42,.08);
+  border-radius:24px;
+  padding:16px;
+  box-shadow:0 14px 35px rgba(15,23,42,.045);
+  margin-bottom:18px;
+  display:grid;
+  grid-template-columns:minmax(260px,1fr) auto;
+  gap:14px;
+  align-items:center;
+}
+
+.budget-search{
+  width:100%;
+  min-height:48px;
+  border-radius:16px;
+  border:1px solid #dbe6f3;
+  padding:0 16px;
+  background:#f8fbff;
+}
+
+.budget-filters{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.budget-chip{
+  height:40px;
+  padding:0 14px;
+  border-radius:999px;
+  border:1px solid #dbe6f3;
+  background:#fff;
+  color:#0f355f;
+  font-weight:800;
+  font-size:13px;
+  cursor:pointer;
+}
+
+.budget-chip.active{
+  background:#dff3ff;
+  border-color:#a9def7;
+  color:#0073b8;
+}
+
+.budget-list-pro{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.budget-card-pro{
+  background:#ffffff;
+  border:1px solid rgba(15,23,42,.09);
+  border-radius:26px;
+  padding:18px;
+  box-shadow:0 16px 42px rgba(15,23,42,.055);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:18px;
+  align-items:center;
+}
+
+.budget-main-info{
+  min-width:0;
+  display:grid;
+  grid-template-columns:68px minmax(0,1fr);
+  gap:14px;
+  align-items:center;
+}
+
+.budget-thumb{
+  width:68px;
+  height:68px;
+  border-radius:18px;
+  background:linear-gradient(145deg,#e0f7ff,#ffffff);
+  border:1px solid #dbeafe;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.budget-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.budget-thumb svg{
+  color:#0284c7;
+}
+
+.budget-title-line{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:6px;
+}
+
+.budget-title-line strong{
+  font-size:16px;
+  color:#061a3d;
+}
+
+.budget-status{
+  height:28px;
+  padding:0 10px;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  font-size:11px;
+  font-weight:900;
+}
+
+.budget-status.pending,
+.budget-status.pendente{
+  background:#fff3cd;
+  color:#9a6700;
+}
+
+.budget-status.approved,
+.budget-status.aprovado{
+  background:#dcfce7;
+  color:#15803d;
+}
+
+.budget-status.rejected,
+.budget-status.recusado{
+  background:#fee2e2;
+  color:#b91c1c;
+}
+
+.budget-status.negotiation,
+.budget-status.negociacao{
+  background:#dbeafe;
+  color:#1d4ed8;
+}
+
+.budget-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 14px;
+  color:#42526b;
+  font-size:13px;
+}
+
+.budget-meta span{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+
+.budget-side{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:14px;
+}
+
+.budget-value-box{
+  text-align:right;
+  min-width:145px;
+}
+
+.budget-value-box small{
+  display:block;
+  color:#64748b;
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  margin-bottom:4px;
+}
+
+.budget-value-box strong{
+  font-size:22px;
+  color:#061a3d;
+  line-height:1;
+}
+
+.budget-actions-menu{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+
+.budget-actions-menu .btn{
+  height:40px !important;
+  min-height:40px !important;
+  padding:0 14px !important;
+  border-radius:13px !important;
+  font-size:12px !important;
+}
+
+.budget-toggle{
+  width:40px !important;
+  min-width:40px !important;
+  padding:0 !important;
+}
+
+.budget-preview{
+  grid-column:1 / -1;
+  display:none;
+  border-top:1px solid #e5edf7;
+  padding-top:16px;
+  margin-top:2px;
+}
+
+.budget-card-pro.expanded .budget-preview{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+}
+
+.preview-item{
+  background:#f8fbff;
+  border:1px solid #e3edf8;
+  border-radius:18px;
+  padding:14px;
+}
+
+.preview-item small{
+  display:block;
+  color:#64748b;
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+
+.preview-item strong,
+.preview-item span{
+  color:#0f172a;
+  font-weight:800;
+  overflow-wrap:anywhere;
+}
+
+.budget-empty-pro{
+  background:#fff;
+  border:1px solid #dbe6f3;
+  border-radius:22px;
+  padding:24px;
+  color:#64748b;
+  text-align:center;
+}
+
+/* Mantém compatibilidade com cards antigos, caso o JS original use .row-card */
+#budgetsList .row-card{
+  border-radius:24px !important;
+  padding:18px !important;
+  align-items:center !important;
+}
+
+#budgetsList .row-card strong{
+  font-size:16px;
+}
+
+#budgetsList .row-actions{
+  gap:8px !important;
+}
+
+/* Mobile */
+@media(max-width:1100px){
+  .budget-command{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+
+  .budget-toolbar{
+    grid-template-columns:1fr;
+  }
+
+  .budget-filters{
+    justify-content:flex-start;
+  }
+
+  .budget-card-pro{
+    grid-template-columns:1fr;
+  }
+
+  .budget-side{
+    justify-content:space-between;
+  }
+
+  .budget-card-pro.expanded .budget-preview{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:720px){
+  .budget-command{
+    grid-template-columns:1fr;
+  }
+
+  .budget-main-info{
+    grid-template-columns:54px minmax(0,1fr);
+  }
+
+  .budget-thumb{
+    width:54px;
+    height:54px;
+    border-radius:15px;
+  }
+
+  .budget-side{
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .budget-value-box{
+    text-align:left;
+  }
+
+  .budget-actions-menu{
+    justify-content:flex-start;
+  }
+
+  .budget-actions-menu .btn{
+    flex:1 1 130px;
+  }
+
+  .budget-card-pro.expanded .budget-preview{
+    grid-template-columns:1fr;
+  }
+}

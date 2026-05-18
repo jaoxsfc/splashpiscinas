@@ -1,0 +1,2 @@
+Coloque a logo oficial como: logo-splash.png
+A planta técnica é cadastrada dentro do sistema, no cadastro do produto/modelo de piscina.

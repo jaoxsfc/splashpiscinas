@@ -1,0 +1,204 @@
+
+/* =========================================================
+   V23 - Orçamentos limpo/final
+   Remove duplicidade visual e força uma estrutura única:
+   Cabeçalho -> KPIs -> Busca/Filtros -> Lista
+   ========================================================= */
+
+.budget-force-hidden{
+  display:none !important;
+}
+
+.budgets-page-pro{
+  width:100% !important;
+  max-width:1180px !important;
+  margin:0 auto !important;
+  padding:0 !important;
+  display:block !important;
+}
+
+.budget-clean-header{
+  width:100% !important;
+  display:flex !important;
+  align-items:flex-end !important;
+  justify-content:space-between !important;
+  gap:20px !important;
+  margin:0 0 22px 0 !important;
+}
+
+.budget-clean-header small{
+  display:block !important;
+  margin-bottom:4px !important;
+  color:#0084c7 !important;
+  font-size:13px !important;
+  line-height:1 !important;
+  font-weight:900 !important;
+  letter-spacing:.18em !important;
+  text-transform:uppercase !important;
+}
+
+.budget-clean-header h1{
+  margin:0 !important;
+  color:#061a3d !important;
+  font-size:34px !important;
+  line-height:1.05 !important;
+  font-weight:900 !important;
+}
+
+.budget-clean-header .btn,
+.budget-clean-header button{
+  width:auto !important;
+  height:50px !important;
+  min-height:50px !important;
+  padding:0 26px !important;
+  border-radius:16px !important;
+  margin:0 !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  white-space:nowrap !important;
+  font-size:14px !important;
+  font-weight:900 !important;
+}
+
+.budgets-clean-stack{
+  width:100% !important;
+  display:flex !important;
+  flex-direction:column !important;
+  gap:18px !important;
+}
+
+#budgetCommandOrcamentos.budget-command{
+  width:100% !important;
+  margin:0 !important;
+  display:grid !important;
+  grid-template-columns:repeat(5, minmax(0, 1fr)) !important;
+  gap:16px !important;
+}
+
+#budgetCommandOrcamentos .budget-kpi{
+  width:100% !important;
+  min-height:116px !important;
+  padding:20px !important;
+  border-radius:24px !important;
+  background:#fff !important;
+  border:1px solid #dbe6f3 !important;
+  box-shadow:0 14px 34px rgba(15,23,42,.045) !important;
+  box-sizing:border-box !important;
+}
+
+#budgetToolbarOrcamentos.budget-toolbar{
+  width:100% !important;
+  margin:0 !important;
+  padding:16px !important;
+  border-radius:24px !important;
+  background:#fff !important;
+  border:1px solid #dbe6f3 !important;
+  box-shadow:0 14px 34px rgba(15,23,42,.045) !important;
+  display:grid !important;
+  grid-template-columns:minmax(260px,1fr) auto !important;
+  gap:14px !important;
+  align-items:center !important;
+  box-sizing:border-box !important;
+}
+
+#budgetSearchPro{
+  width:100% !important;
+  height:48px !important;
+  min-height:48px !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+}
+
+#budgetToolbarOrcamentos .budget-filters{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  flex-wrap:nowrap !important;
+  gap:10px !important;
+}
+
+#budgetToolbarOrcamentos .budget-chip{
+  width:auto !important;
+  min-width:auto !important;
+  height:42px !important;
+  min-height:42px !important;
+  padding:0 16px !important;
+  margin:0 !important;
+  border-radius:999px !important;
+  white-space:nowrap !important;
+}
+
+.budget-list-pro,
+#budgetsList.budget-list-pro,
+#budgetList.budget-list-pro,
+#orcamentosList.budget-list-pro{
+  width:100% !important;
+  margin:0 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  gap:14px !important;
+  box-sizing:border-box !important;
+}
+
+.budget-empty-pro{
+  width:100% !important;
+  min-height:140px !important;
+  padding:26px !important;
+  border-radius:26px !important;
+  background:#fff !important;
+  border:1px solid #dbe6f3 !important;
+  box-shadow:0 14px 34px rgba(15,23,42,.045) !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  text-align:center !important;
+  box-sizing:border-box !important;
+}
+
+/* Remove barras/cards vazios herdados */
+.budgets-page-pro > .panel:empty,
+.budgets-page-pro > .card:empty,
+.budgets-page-pro > div:empty{
+  display:none !important;
+}
+
+@media(max-width:1100px){
+  #budgetCommandOrcamentos.budget-command{
+    grid-template-columns:repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  #budgetToolbarOrcamentos.budget-toolbar{
+    grid-template-columns:1fr !important;
+  }
+
+  #budgetToolbarOrcamentos .budget-filters{
+    justify-content:flex-start !important;
+    flex-wrap:wrap !important;
+  }
+}
+
+@media(max-width:760px){
+  .budget-clean-header{
+    flex-direction:column !important;
+    align-items:stretch !important;
+  }
+
+  .budget-clean-header .btn,
+  .budget-clean-header button{
+    width:100% !important;
+  }
+
+  #budgetCommandOrcamentos.budget-command{
+    grid-template-columns:1fr !important;
+  }
+
+  #budgetToolbarOrcamentos .budget-filters{
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+
+  #budgetToolbarOrcamentos .budget-chip{
+    width:100% !important;
+  }
+}

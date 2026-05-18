@@ -1,0 +1,92 @@
+
+/* =========================================================
+   V18 - Cards com quebra de texto
+   - Remove reticências dos cards principais
+   - Permite título e descrição em até 2 linhas
+   - Mantém altura uniforme
+   ========================================================= */
+
+.quick-grid{
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap:18px !important;
+}
+
+.quick-card{
+  height:164px !important;
+  min-height:164px !important;
+  padding:18px !important;
+  overflow:hidden !important;
+}
+
+.quick-card svg{
+  margin-bottom:20px !important;
+}
+
+.quick-card strong{
+  width:100% !important;
+  font-size:14.5px !important;
+  line-height:1.2 !important;
+  margin:0 0 7px 0 !important;
+  white-space:normal !important;
+  overflow:hidden !important;
+  text-overflow:unset !important;
+  display:-webkit-box !important;
+  -webkit-line-clamp:2 !important;
+  -webkit-box-orient:vertical !important;
+  word-break:normal !important;
+  overflow-wrap:break-word !important;
+}
+
+.quick-card small{
+  width:100% !important;
+  font-size:12px !important;
+  line-height:1.25 !important;
+  white-space:normal !important;
+  overflow:hidden !important;
+  text-overflow:unset !important;
+  display:-webkit-box !important;
+  -webkit-line-clamp:2 !important;
+  -webkit-box-orient:vertical !important;
+  word-break:normal !important;
+  overflow-wrap:break-word !important;
+}
+
+/* Em telas médias, mantém leitura confortável */
+@media(max-width:1280px){
+  .quick-grid{
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .quick-card{
+    height:150px !important;
+    min-height:150px !important;
+  }
+
+  .quick-card strong,
+  .quick-card small{
+    -webkit-line-clamp:2 !important;
+  }
+}
+
+@media(max-width:760px){
+  .quick-grid{
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media(max-width:460px){
+  .quick-grid{
+    grid-template-columns: 1fr !important;
+  }
+
+  .quick-card{
+    height:auto !important;
+    min-height:138px !important;
+  }
+
+  .quick-card strong,
+  .quick-card small{
+    display:block !important;
+    overflow:visible !important;
+  }
+}

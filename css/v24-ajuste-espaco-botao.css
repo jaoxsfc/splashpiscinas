@@ -1,0 +1,77 @@
+
+/* =========================================================
+   V24 - Ajuste de respiro superior e remoção do botão flutuante
+   ========================================================= */
+
+/* Mais respiro no começo da página de Orçamentos */
+.budgets-page-pro{
+  padding-top:34px !important;
+}
+
+/* Ajuste do cabeçalho para não ficar colado no topo */
+.budget-clean-header{
+  margin-top:0 !important;
+  margin-bottom:26px !important;
+}
+
+/* Mantém os blocos mais confortáveis */
+.budgets-clean-stack{
+  gap:20px !important;
+}
+
+/* Remove botão flutuante do canto inferior direito */
+.floating-btn,
+.float-btn,
+.fab,
+.fab-button,
+.quick-fab,
+#floatingBtn,
+#floatingActionButton,
+#quickActionButton,
+button[aria-label="Novo orçamento"].floating,
+button[title="Novo orçamento"].floating{
+  display:none !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+  visibility:hidden !important;
+}
+
+/* Fallback: esconde botão circular fixo no canto inferior direito */
+body > button:not(.budget-chip),
+body > .btn,
+.app-shell > button,
+.app-shell > .btn{
+  position:static;
+}
+
+/* Qualquer botão fixo pequeno no canto direito inferior */
+button[style*="position: fixed"],
+.btn[style*="position: fixed"]{
+  display:none !important;
+}
+
+/* Se o projeto usa botão fixo sem classe clara */
+body *{
+  --safe-bottom-right-button-display: none;
+}
+
+@media(min-width:761px){
+  body button,
+  body .btn{
+    /* não altera botões comuns */
+  }
+
+  body > .action-floating,
+  body > .floating-action,
+  body > .mobile-fab,
+  body > .desktop-fab{
+    display:none !important;
+  }
+}
+
+/* Mobile mantém respiro, mas sem exagero */
+@media(max-width:760px){
+  .budgets-page-pro{
+    padding-top:22px !important;
+  }
+}

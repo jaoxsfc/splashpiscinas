@@ -1,0 +1,506 @@
+
+/* =========================================================
+   V15 - Layout uniforme
+   Correção forte de botões, paddings, alinhamentos e grids.
+   ========================================================= */
+
+:root{
+  --ui-page-x: 24px;
+  --ui-page-y: 20px;
+  --ui-gap-xs: 8px;
+  --ui-gap-sm: 12px;
+  --ui-gap-md: 16px;
+  --ui-gap-lg: 20px;
+  --ui-gap-xl: 28px;
+
+  --ui-card-pad: 22px;
+  --ui-card-radius: 24px;
+
+  --ui-btn-height: 46px;
+  --ui-btn-pad-x: 18px;
+  --ui-btn-radius: 15px;
+
+  --ui-field-height: 48px;
+  --ui-field-radius: 15px;
+}
+
+/* Reset de espaçamentos internos */
+.app-shell,
+.container,
+main{
+  padding-left: var(--ui-page-x);
+  padding-right: var(--ui-page-x);
+}
+
+.app-shell{
+  gap: var(--ui-gap-lg);
+}
+
+/* Header */
+.hero-header{
+  padding: 22px 26px !important;
+  gap: var(--ui-gap-lg) !important;
+  align-items: center !important;
+}
+
+.header-actions{
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--ui-gap-sm) !important;
+}
+
+.header-actions .btn{
+  min-width: 168px;
+}
+
+/* Títulos */
+.section-title{
+  margin: 26px 0 var(--ui-gap-md) !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: var(--ui-gap-md) !important;
+}
+
+.section-title h1,
+.panel h2,
+.modal-head h2{
+  margin: 0 !important;
+}
+
+.section-title p,
+.section-title small,
+.panel p,
+.panel small{
+  margin-top: 4px;
+}
+
+/* Cards e painéis */
+.panel,
+.card,
+.metric,
+.quick-card,
+.row-card,
+.work-card,
+.sim-card,
+.finance-panel,
+.work-subpanel,
+.table-card,
+.report-card,
+.modal-card{
+  border-radius: var(--ui-card-radius) !important;
+}
+
+.panel,
+.finance-panel,
+.work-subpanel,
+.table-card,
+.report-card{
+  padding: var(--ui-card-pad) !important;
+}
+
+.metric,
+.quick-card{
+  padding: 20px !important;
+}
+
+.panel-head{
+  margin-bottom: var(--ui-gap-md) !important;
+  padding: 0 !important;
+  gap: var(--ui-gap-sm) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+/* Grids */
+.metrics-grid,
+.quick-grid,
+.content-grid,
+.finance-metrics,
+.works-metrics,
+.reports-metrics,
+.finance-command-grid,
+.works-dashboard-grid,
+.reports-layout,
+.field-grid,
+.finance-fields,
+.work-info-grid,
+.work-finance-strip,
+.work-sections,
+.simulator-layout,
+.pro-results{
+  gap: var(--ui-gap-md) !important;
+}
+
+.metrics-grid,
+.finance-metrics,
+.works-metrics,
+.reports-metrics{
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+}
+
+.quick-grid{
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) !important;
+}
+
+/* Botões: todos com mesma altura e alinhamento */
+button,
+.btn,
+.action-btn,
+.icon-btn,
+.nav-btn,
+.tab-btn,
+.quick-action,
+.wizard-actions button,
+.row-actions button,
+.header-actions button,
+.modal-actions button,
+.finance-actions button,
+.work-actions button{
+  min-height: var(--ui-btn-height) !important;
+  height: var(--ui-btn-height) !important;
+  padding: 0 var(--ui-btn-pad-x) !important;
+  border-radius: var(--ui-btn-radius) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  box-sizing: border-box !important;
+}
+
+.icon-btn{
+  width: var(--ui-btn-height) !important;
+  min-width: var(--ui-btn-height) !important;
+  padding: 0 !important;
+}
+
+.btn.small,
+button.small,
+.row-actions .btn,
+.work-actions .btn{
+  min-height: 42px !important;
+  height: 42px !important;
+  padding: 0 14px !important;
+  font-size: 13px !important;
+}
+
+/* Botões em grupo */
+.row-actions,
+.work-actions,
+.modal-actions,
+.wizard-actions,
+.finance-actions,
+.simulator-actions{
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--ui-gap-sm) !important;
+  flex-wrap: wrap !important;
+}
+
+/* Inputs e selects */
+input,
+select,
+textarea{
+  min-height: var(--ui-field-height) !important;
+  padding: 0 14px !important;
+  border-radius: var(--ui-field-radius) !important;
+  box-sizing: border-box !important;
+}
+
+textarea{
+  padding-top: 13px !important;
+  padding-bottom: 13px !important;
+  min-height: 104px !important;
+}
+
+label{
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+}
+
+label span,
+.form-label{
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+/* Formulários */
+.form,
+form{
+  gap: var(--ui-gap-md) !important;
+}
+
+.field-grid{
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+.wide-field{
+  grid-column: 1 / -1 !important;
+}
+
+/* Listas */
+.list,
+#clientsList,
+#productsList,
+#budgetsList,
+#financeList,
+#worksList{
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--ui-gap-sm) !important;
+}
+
+.row-card{
+  padding: 16px !important;
+  gap: var(--ui-gap-sm) !important;
+  display: flex !important;
+  justify-content: space-between !important;
+}
+
+.row-card h3,
+.row-card strong,
+.row-card p{
+  margin: 0 !important;
+}
+
+.row-card p,
+.row-card small{
+  margin-top: 4px !important;
+}
+
+/* Métricas */
+.metric{
+  min-height: 118px !important;
+}
+
+.metric span,
+.metric small{
+  display: block;
+}
+
+.metric strong{
+  margin-top: 10px !important;
+  font-size: clamp(22px, 2.2vw, 30px) !important;
+}
+
+/* Cards de acesso rápido */
+.quick-card{
+  min-height: 148px !important;
+  align-items: flex-start !important;
+}
+
+.quick-card svg{
+  width: 28px !important;
+  height: 28px !important;
+}
+
+.quick-card strong{
+  margin: 10px 0 2px !important;
+}
+
+/* Tabelas */
+table{
+  width: 100%;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+
+th,
+td{
+  padding: 14px 12px !important;
+  vertical-align: middle !important;
+}
+
+/* Simulador */
+.simulator-layout{
+  align-items: start !important;
+}
+
+.sim-card.pro{
+  padding: 18px !important;
+  min-height: 250px !important;
+}
+
+.sim-details,
+.summary-lines{
+  gap: 10px !important;
+}
+
+/* Financeiro e obras */
+.finance-toolbar,
+.works-toolbar{
+  display: grid !important;
+  grid-template-columns: minmax(220px, 1fr) 200px 220px !important;
+  gap: var(--ui-gap-md) !important;
+  align-items: end !important;
+}
+
+.work-info-grid,
+.work-finance-strip{
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+.work-sections{
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+/* Modal */
+.modal-card{
+  padding: 24px !important;
+}
+
+.modal-head{
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  gap: var(--ui-gap-md) !important;
+  margin-bottom: var(--ui-gap-lg) !important;
+}
+
+.wizard-steps{
+  gap: var(--ui-gap-sm) !important;
+  margin-bottom: var(--ui-gap-lg) !important;
+}
+
+.wizard-actions{
+  margin-top: var(--ui-gap-lg) !important;
+  justify-content: space-between !important;
+}
+
+/* Menu inferior */
+.bottom-nav{
+  display: grid !important;
+  grid-template-columns: repeat(6, 1fr) !important;
+  gap: 6px !important;
+  padding: 8px !important;
+}
+
+.bottom-nav button{
+  height: 58px !important;
+  min-height: 58px !important;
+  padding: 0 8px !important;
+  border-radius: 18px !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  font-size: 12px !important;
+}
+
+/* Responsivo */
+@media(max-width: 900px){
+  .field-grid,
+  .finance-toolbar,
+  .works-toolbar,
+  .work-info-grid,
+  .work-finance-strip,
+  .work-sections{
+    grid-template-columns: 1fr !important;
+  }
+
+  .section-title{
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .section-title .btn{
+    width: 100% !important;
+  }
+
+  .header-actions{
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .header-actions .btn{
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  .row-card{
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .row-actions,
+  .work-actions,
+  .modal-actions,
+  .wizard-actions,
+  .finance-actions,
+  .simulator-actions{
+    width: 100% !important;
+  }
+
+  .row-actions .btn,
+  .work-actions .btn,
+  .modal-actions .btn,
+  .wizard-actions .btn,
+  .finance-actions .btn,
+  .simulator-actions .btn{
+    flex: 1 1 160px !important;
+  }
+}
+
+@media(max-width: 640px){
+  :root{
+    --ui-page-x: 12px;
+    --ui-card-pad: 18px;
+  }
+
+  .app-shell,
+  .container,
+  main{
+    padding-left: var(--ui-page-x) !important;
+    padding-right: var(--ui-page-x) !important;
+  }
+
+  .hero-header{
+    padding: 16px !important;
+  }
+
+  .header-actions{
+    grid-template-columns: 1fr !important;
+  }
+
+  .metrics-grid,
+  .quick-grid,
+  .finance-metrics,
+  .works-metrics,
+  .reports-metrics,
+  .pro-results{
+    grid-template-columns: 1fr !important;
+  }
+
+  button,
+  .btn,
+  .action-btn,
+  .nav-btn,
+  .tab-btn{
+    width: 100% !important;
+  }
+
+  .icon-btn{
+    width: 42px !important;
+    min-width: 42px !important;
+  }
+
+  .modal-card{
+    padding: 18px !important;
+  }
+
+  .bottom-nav{
+    grid-template-columns: repeat(6, 1fr) !important;
+  }
+
+  .bottom-nav button{
+    width: auto !important;
+    min-width: 0 !important;
+    font-size: 11px !important;
+  }
+}
